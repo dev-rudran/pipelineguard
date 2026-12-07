@@ -11,6 +11,7 @@ from tests.support import (
     FAKE_AWS_KEY,
     FAKE_AWS_SECRET,
     FAKE_AZURE,
+    FAKE_DB_URL,
     FAKE_GENERIC,
     FAKE_GH_PAT,
     FAKE_GH_TOKEN,
@@ -57,6 +58,7 @@ def detect(tmp_path, line: str):
         (f'heroku_api_key = "{FAKE_HEROKU}"', "PIPE-SEC-016"),
         (f"AccountKey={FAKE_AZURE}", "PIPE-SEC-017"),
         (f'password = "{FAKE_GENERIC}"', "PIPE-SEC-018"),
+        (f"DATABASE_URL = {FAKE_DB_URL}", "PIPE-SEC-019"),
     ],
 )
 def test_each_rule_true_positive(tmp_path, line, expected):
@@ -98,6 +100,11 @@ def test_low_entropy_assignment_is_not_reported(tmp_path):
     assert "PIPE-SEC-018" not in rule_ids(result)
 
 
+def test_connection_string_placeholder_password_is_not_reported(tmp_path):
+    result = detect(tmp_path, "DATABASE_URL = postgres://app_user:password@localhost:5432/orders")
+    assert "PIPE-SEC-019" not in rule_ids(result)
+
+
 def test_documented_example_keys_are_allowlisted(tmp_path):
     content = (
         "AKIAIOSFODNN7EXAMPLE\n"
@@ -127,7 +134,7 @@ def test_same_value_is_not_reported_twice_on_one_line(tmp_path):
 
 def test_rule_pack_loads_and_validates():
     pack = load_rule_pack()
-    assert len(pack.rules) == 18
+    assert len(pack.rules) == 19
     ids = [rule.id for rule in pack.rules]
     assert ids == sorted(ids)
     assert all(rule.patterns for rule in pack.rules)
@@ -141,7 +148,7 @@ def test_rule_pack_has_no_duplicate_ids():
 
 def test_scanner_metadata_reports_rules(tmp_path):
     result = detect(tmp_path, "clean")
-    assert result.metadata["rules"] == 18
+    assert result.metadata["rules"] == 19
     assert result.metadata["filesScanned"] >= 1
 
 

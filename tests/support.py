@@ -34,6 +34,8 @@ FAKE_TWILIO = "0123456789abcdef0123456789abcdef"
 FAKE_HEROKU = "123e4567-e89b-12d3-a456-426614174000"
 FAKE_AZURE = "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789+/ab=="
 FAKE_GENERIC = "Tr0ub4dor&3xK9mQ2"
+FAKE_DB_PASSWORD = "Kx9mQ2pR7vN4tZ8w"
+FAKE_DB_URL = f"postgres://app_user:{FAKE_DB_PASSWORD}@db.internal.example.com:5432/orders"
 FAKE_JWT = (
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
     "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIn0."
@@ -138,6 +140,7 @@ def contains_raw_secret(payload: str, values: list[str] | None = None) -> list[s
         FAKE_HEROKU,
         FAKE_AZURE,
         FAKE_GENERIC,
+        FAKE_DB_PASSWORD,
         FAKE_JWT,
         # Example fixture credentials; all are fake.
         "AKIAF4C5IEYYNJGXVDKB",
