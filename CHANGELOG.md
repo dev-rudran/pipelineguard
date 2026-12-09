@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format follows
 - `PIPE-SEC-019` detects database and broker connection strings
   (`postgres://`, `mysql://`, `mongodb://`, `redis://`, `amqp://` and their
   variants) with an embedded username and password.
+- `PIPE-SEC-020` detects OpenAI secret API keys (`sk-`, `sk-proj-`,
+  `sk-svcacct-` and `sk-admin-` prefixes).
 - `licenses` scanner for dependency license compliance. It reuses the dependency
   parsers, enforces a configurable case-insensitive SPDX denylist
   (`PIPE-LIC-001`, high) and optionally reports dependencies with unknown license

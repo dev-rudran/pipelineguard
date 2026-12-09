@@ -20,6 +20,7 @@ from tests.support import (
     FAKE_HEROKU,
     FAKE_JWT,
     FAKE_NPM,
+    FAKE_OPENAI,
     FAKE_PYPI,
     FAKE_SENDGRID,
     FAKE_SLACK,
@@ -59,6 +60,7 @@ def detect(tmp_path, line: str):
         (f"AccountKey={FAKE_AZURE}", "PIPE-SEC-017"),
         (f'password = "{FAKE_GENERIC}"', "PIPE-SEC-018"),
         (f"DATABASE_URL = {FAKE_DB_URL}", "PIPE-SEC-019"),
+        (f'OPENAI_API_KEY_HEADER = "Authorization: Bearer {FAKE_OPENAI}"', "PIPE-SEC-020"),
     ],
 )
 def test_each_rule_true_positive(tmp_path, line, expected):
@@ -105,6 +107,11 @@ def test_connection_string_placeholder_password_is_not_reported(tmp_path):
     assert "PIPE-SEC-019" not in rule_ids(result)
 
 
+def test_openai_key_without_sk_prefix_is_not_reported(tmp_path):
+    result = detect(tmp_path, 'OPENAI_API_KEY = "not-a-real-openai-key-value"')
+    assert "PIPE-SEC-020" not in rule_ids(result)
+
+
 def test_documented_example_keys_are_allowlisted(tmp_path):
     content = (
         "AKIAIOSFODNN7EXAMPLE\n"
@@ -134,7 +141,7 @@ def test_same_value_is_not_reported_twice_on_one_line(tmp_path):
 
 def test_rule_pack_loads_and_validates():
     pack = load_rule_pack()
-    assert len(pack.rules) == 19
+    assert len(pack.rules) == 20
     ids = [rule.id for rule in pack.rules]
     assert ids == sorted(ids)
     assert all(rule.patterns for rule in pack.rules)
@@ -148,7 +155,7 @@ def test_rule_pack_has_no_duplicate_ids():
 
 def test_scanner_metadata_reports_rules(tmp_path):
     result = detect(tmp_path, "clean")
-    assert result.metadata["rules"] == 19
+    assert result.metadata["rules"] == 20
     assert result.metadata["filesScanned"] >= 1
 
 

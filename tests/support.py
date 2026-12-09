@@ -36,6 +36,7 @@ FAKE_AZURE = "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789+/ab=="
 FAKE_GENERIC = "Tr0ub4dor&3xK9mQ2"
 FAKE_DB_PASSWORD = "Kx9mQ2pR7vN4tZ8w"
 FAKE_DB_URL = f"postgres://app_user:{FAKE_DB_PASSWORD}@db.internal.example.com:5432/orders"
+FAKE_OPENAI = "sk-proj-" + "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8S9t0"
 FAKE_JWT = (
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
     "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIn0."
