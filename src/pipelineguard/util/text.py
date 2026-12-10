@@ -29,6 +29,7 @@ def is_binary_bytes(data: bytes) -> bool:
 
 
 def is_probably_binary(path: Path) -> bool:
+    """Return True if path resolves to a location under root."""
     try:
         with path.open("rb") as handle:
             return is_binary_bytes(handle.read(_BINARY_SNIFF))
@@ -134,6 +135,7 @@ def inside_root(path: Path, root: Path) -> bool:
 
 
 def format_bytes(size: int) -> str:
+    """Format a byte count as a human readable string, e.g. 1.5 KiB."""
     for unit in ("B", "KiB", "MiB", "GiB"):
         if size < 1024 or unit == "GiB":
             return f"{size:.0f} {unit}" if unit == "B" else f"{size:.1f} {unit}"
