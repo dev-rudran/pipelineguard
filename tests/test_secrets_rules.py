@@ -8,6 +8,7 @@ import pytest
 
 from pipelineguard.scanners.secrets import SecretsScanner, load_rule_pack
 from tests.support import (
+    FAKE_ANTHROPIC,
     FAKE_AWS_KEY,
     FAKE_AWS_SECRET,
     FAKE_AZURE,
@@ -61,6 +62,7 @@ def detect(tmp_path, line: str):
         (f'password = "{FAKE_GENERIC}"', "PIPE-SEC-018"),
         (f"DATABASE_URL = {FAKE_DB_URL}", "PIPE-SEC-019"),
         (f'OPENAI_API_KEY_HEADER = "Authorization: Bearer {FAKE_OPENAI}"', "PIPE-SEC-020"),
+        (f"curl -H 'x-api-key: {FAKE_ANTHROPIC}'", "PIPE-SEC-021"),
     ],
 )
 def test_each_rule_true_positive(tmp_path, line, expected):
@@ -154,7 +156,7 @@ def test_same_value_is_not_reported_twice_on_one_line(tmp_path):
 
 def test_rule_pack_loads_and_validates():
     pack = load_rule_pack()
-    assert len(pack.rules) == 20
+    assert len(pack.rules) == 21
     ids = [rule.id for rule in pack.rules]
     assert ids == sorted(ids)
     assert all(rule.patterns for rule in pack.rules)
@@ -168,7 +170,7 @@ def test_rule_pack_has_no_duplicate_ids():
 
 def test_scanner_metadata_reports_rules(tmp_path):
     result = detect(tmp_path, "clean")
-    assert result.metadata["rules"] == 20
+    assert result.metadata["rules"] == 21
     assert result.metadata["filesScanned"] >= 1
 
 
@@ -183,3 +185,11 @@ def test_scanner_is_registered():
     from pipelineguard.scanners.base import get_scanner
 
     assert isinstance(get_scanner("secrets"), SecretsScanner)
+
+
+def test_anthropic_key_is_not_reported_as_openai(tmp_path):
+    result = detect(tmp_path, f'ANTHROPIC_API_KEY = "{FAKE_ANTHROPIC}"')
+    ids = rule_ids(result)
+    assert "PIPE-SEC-021" in ids
+    assert "PIPE-SEC-020" not in ids
+    assert "PIPE-SEC-018" not in ids

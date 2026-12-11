@@ -18,7 +18,7 @@ network access is limited to the fixed OSV endpoint and can be disabled entirely
 
 ## Features
 
-- **Secret scanning** with 20 rules, entropy checks, placeholder allowlists,
+- **Secret scanning** with 21 rules, entropy checks, placeholder allowlists,
   redaction, staged scanning and git history scanning. Bundled rules cover AWS,
   GitHub, GitLab, Slack, Stripe, Google, npm, PyPI, SendGrid, Twilio, Heroku and
   Azure credentials, private keys, JWTs, database connection strings and
@@ -422,7 +422,7 @@ pipelineguard rules list
 
 | Family | Scope | Identifiers |
 | --- | --- | --- |
-| Secrets | 20 vendor and generic credential patterns, private keys, entropy and placeholders | `PIPE-SEC-001` to `PIPE-SEC-020` |
+| Secrets | 21 vendor and generic credential patterns, private keys, entropy and placeholders | `PIPE-SEC-001` to `PIPE-SEC-021` |
 | Dependencies | OSV vulnerabilities and unpinned declarations | `PIPE-DEP-001`, `PIPE-DEP-002` |
 | Licenses | Denylisted dependency licenses and dependencies with unknown license metadata | `PIPE-LIC-001`, `PIPE-LIC-002` |
 | Dockerfiles | Root user, base image pinning, remote ADD, image secrets, apt hygiene, curl pipes, permissions | `PIPE-CFG-001` to `PIPE-CFG-008` |

@@ -21,6 +21,8 @@ All notable changes to this project are documented here. The format follows
   variants) with an embedded username and password.
 - `PIPE-SEC-020` detects OpenAI secret API keys (`sk-`, `sk-proj-`,
   `sk-svcacct-` and `sk-admin-` prefixes).
+- `PIPE-SEC-021` detects Anthropic API and admin keys (`sk-ant-api03-`,
+  `sk-ant-admin01-`). The OpenAI rule no longer claims `sk-ant-` keys.
 - `licenses` scanner for dependency license compliance. It reuses the dependency
   parsers, enforces a configurable case-insensitive SPDX denylist
   (`PIPE-LIC-001`, high) and optionally reports dependencies with unknown license
