@@ -204,7 +204,9 @@ class SecretsScanner:
 
     def scan(self, context: ScanContext) -> ScannerResult:
         result = ScannerResult(scanner=self.name, started_at=utc_now())
-        rules = self.pack.rules
+        # Vendor-specific rules run before catch-all rules tagged "generic" so a
+        # known token format is reported with its own rule, severity and remediation.
+        rules = sorted(self.pack.rules, key=lambda rule: "generic" in rule.tags)
         allowlist_paths = list(self.pack.allowlist_paths)
         allowlist_values = set(self.pack.allowlist_values)
         options = context.options.get("secrets_allowlist") or {}

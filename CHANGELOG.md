@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Vendor-specific secret rules now take precedence over the generic
+  credential assignment rule (`PIPE-SEC-018`). A known token in a
+  `api_key = "..."` style line was previously reported as a generic finding
+  with the wrong name and remediation. Catch-all rules are marked with the
+  `generic` tag and evaluated last.
+
 ### Added
 
 - `PIPE-SEC-019` detects database and broker connection strings

@@ -112,6 +112,19 @@ def test_openai_key_without_sk_prefix_is_not_reported(tmp_path):
     assert "PIPE-SEC-020" not in rule_ids(result)
 
 
+def test_vendor_rule_wins_over_generic_assignment(tmp_path):
+    result = detect(tmp_path, f'api_key = "{FAKE_OPENAI}"')
+    ids = rule_ids(result)
+    assert "PIPE-SEC-020" in ids
+    assert "PIPE-SEC-018" not in ids
+
+
+def test_generic_rule_is_tagged_generic():
+    pack = load_rule_pack()
+    tagged = [rule.id for rule in pack.rules if "generic" in rule.tags]
+    assert tagged == ["PIPE-SEC-018"]
+
+
 def test_documented_example_keys_are_allowlisted(tmp_path):
     content = (
         "AKIAIOSFODNN7EXAMPLE\n"
